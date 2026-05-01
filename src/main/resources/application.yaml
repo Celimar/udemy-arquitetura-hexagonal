@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+address:
+  service:
+#    url: http://localhost:8082/address
+    url: https://viacep.com.br
+
+spring:
+  application:
+    name: hexagonal
+  data:
+    mongodb:
+      uri: mongodb://root:example123@localhost:27017/hexagonal?authSource=admin
+#    mongodb:
+##      uri: "mongob://localhost:27017/hexagonal"
+#      host: localhost
+#      port: 27017
+#      authentication-database: admin
+#      username: root
+#      password: example123
+#      database: hexagonal
+
+kafka:
+  group-id: hexagonal
+  topics:
+    cpf-validation: tp-cpf-validation
+    cpf-validated: tp-cpf-validated
